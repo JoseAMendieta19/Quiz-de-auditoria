@@ -38,6 +38,10 @@ code{font-family:ui-monospace,Consolas,monospace;background:var(--bg);padding:1p
 .rev{margin-top:12px}
 @media(max-width:480px){.grid{grid-template-columns:1fr}.card{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.filtros{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.filtros button{padding:8px 14px;border-radius:99px;font-size:.9rem}
+.filtros button.activo{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+@media(prefers-color-scheme:dark){.filtros button.activo{color:#10121b}}
 </style>
 </head>
 <body>
@@ -212,62 +216,6 @@ const PREGUNTAS = [
   ],
   "correcta": 2,
   "explicacion": "Los procesos organizacionales apoyan la estructura de toda la empresa, incluyendo gestión, infraestructura, mejora y capacitación."
- },
- {
-  "id": 13,
-  "unidad": 1,
-  "tipo": "analisis",
-  "pregunta": "Una app móvil permite registrar clientes correctamente, pero tarda 18 segundos en guardar cada registro y consume el 95% de la RAM del dispositivo. Según ISO 25010, ¿qué característica de calidad del producto está fallando?",
-  "opciones": [
-   "Adecuación funcional.",
-   "Eficiencia del desempeño.",
-   "Portabilidad.",
-   "Compatibilidad."
-  ],
-  "correcta": 1,
-  "explicacion": "La eficiencia del desempeño mide los tiempos de respuesta, el rendimiento y la utilización de recursos (CPU, memoria, almacenamiento)."
- },
- {
-  "id": 14,
-  "unidad": 1,
-  "tipo": "analisis",
-  "pregunta": "Un equipo de desarrollo necesita añadir un nuevo impuesto a una factura, pero para hacerlo deben modificar 14 archivos distintos porque el código no está modularizado y carece de comentarios. Según ISO 25010, ¿qué característica es deficiente?",
-  "opciones": [
-   "Usabilidad.",
-   "Fiabilidad.",
-   "Mantenibilidad.",
-   "Seguridad."
-  ],
-  "correcta": 2,
-  "explicacion": "La mantenibilidad evalúa la facilidad con la que un sistema puede ser analizado, modificado, probado y mejorado."
- },
- {
-  "id": 15,
-  "unidad": 1,
-  "tipo": "analisis",
-  "pregunta": "Un sistema hospitalario se cae cada vez que ocurren 50 consultas simultáneas y tarda 2 horas en recuperarse sin garantizar que los últimos datos no se hayan perdido. ¿Qué característica de ISO 25010 se ve afectada principalmente?",
-  "opciones": [
-   "Fiabilidad.",
-   "Portabilidad.",
-   "Adecuación funcional.",
-   "Usabilidad."
-  ],
-  "correcta": 0,
-  "explicacion": "La fiabilidad abarca madurez, disponibilidad, tolerancia a fallos y capacidad de recuperación ante interrupciones."
- },
- {
-  "id": 16,
-  "unidad": 1,
-  "tipo": "analisis",
-  "pregunta": "Una aplicación web funciona sin problemas en Google Chrome en Windows, pero no logra instalarse ni ejecutarse correctamente en Linux ni en navegadores móviles. ¿Qué características de ISO 25010 están comprometidas?",
-  "opciones": [
-   "Seguridad y fiabilidad.",
-   "Portabilidad y compatibilidad.",
-   "Usabilidad y adecuación funcional.",
-   "Mantenibilidad y seguridad."
-  ],
-  "correcta": 1,
-  "explicacion": "La portabilidad evalúa la facilidad para migrar o adaptarse a distintos entornos, y la compatibilidad evalúa la coexistencia e interoperabilidad."
  },
  {
   "id": 17,
@@ -508,90 +456,6 @@ const PREGUNTAS = [
   "explicacion": "Sin requisitos documentados, validados y trazables, el riesgo principal es el desvío de alcance, ambigüedades y desarrollar el producto equivocado."
  },
  {
-  "id": 34,
-  "unidad": 2,
-  "tipo": "analisis",
-  "pregunta": "En la fase de 'Planificación', ¿qué evidencia debería revisar el auditor para confirmar que el proyecto es viable y tiene responsabilidades claras?",
-  "opciones": [
-   "El código fuente compilado en producción.",
-   "El acta de inicio, cronograma, presupuesto, matriz de riesgos y asignación de roles.",
-   "Los logs de acceso de los usuarios finales.",
-   "Las capturas de pantalla de la interfaz terminada."
-  ],
-  "correcta": 1,
-  "explicacion": "En la fase de planificación se auditan documentos de gobernanza inicial: acta de inicio, alcance, cronograma, presupuesto y riesgos."
- },
- {
-  "id": 35,
-  "unidad": 2,
-  "tipo": "analisis",
-  "pregunta": "Al auditar la fase de 'Diseño', ¿qué evidencia clave espera encontrar el auditor?",
-  "opciones": [
-   "Facturas de compra de computadoras.",
-   "Diagramas de arquitectura, modelo entidad-relación / base de datos, diseño de interfaces y especificaciones técnicas.",
-   "La encuesta de satisfacción de los clientes después de 1 año.",
-   "El acta de cierre del proyecto."
-  ],
-  "correcta": 1,
-  "explicacion": "La fase de diseño traduce requisitos en arquitectura, modelos de datos, diagramas UML, APIs y prototipos."
- },
- {
-  "id": 36,
-  "unidad": 2,
-  "tipo": "analisis",
-  "pregunta": "En la fase de 'Desarrollo / Codificación', un auditor detecta que tres programadores suben cambios directamente a la rama `main` sin revisión de pares (code review) y guardan credenciales de base de datos en texto plano dentro del código. ¿Qué evidencia usó y cuál es el riesgo?",
-  "opciones": [
-   "Evidencia: entrevistas. Riesgo: lentitud en la red.",
-   "Evidencia: historial de commits y análisis del repositorio Git. Riesgo: introducción de errores críticos y exposición de credenciales sensibles.",
-   "Evidencia: acta de inicio. Riesgo: retraso en la firma del contrato.",
-   "Evidencia: manual de usuario. Riesgo: mala experiencia de usuario."
-  ],
-  "correcta": 1,
-  "explicacion": "En codificación se revisa el repositorio Git, políticas de ramas, revisiones de código y estándares de codificación segura (como no hardcodear credenciales)."
- },
- {
-  "id": 37,
-  "unidad": 2,
-  "tipo": "analisis",
-  "pregunta": "Durante la fase de 'Pruebas', el auditor verifica que sí existe un documento de 'Plan de Pruebas', pero no existen registros de ejecución ni evidencias de defectos corregidos y re-probados. ¿Cuál es la conclusión correcta?",
-  "opciones": [
-   "El control está cumplido al 100% porque existe el plan.",
-   "El diseño del control existe, pero no hay evidencia de su ejecución efectiva (riesgo de desplegar defectos críticos a producción).",
-   "No importa, porque las pruebas son opcionales si el código compila.",
-   "Se debe felicitar al equipo por ahorrar papel."
-  ],
-  "correcta": 1,
-  "explicacion": "Tener un plan sin resultados de ejecución no demuestra que las pruebas se hayan realizado ni que los defectos se hayan validado."
- },
- {
-  "id": 38,
-  "unidad": 2,
-  "tipo": "analisis",
-  "pregunta": "En la fase de 'Despliegue', el auditor pregunta: '¿Qué pasa si la nueva versión falla apenas salga a producción?'. El equipo responde que no hay plan de reversión (rollback) ni respaldo previo. ¿A qué riesgo se expone la organización?",
-  "opciones": [
-   "Indisponibilidad prolongada del servicio y posible pérdida o corrupción de datos.",
-   "Exceso de documentación innecesaria.",
-   "Bajo rendimiento en las entrevistas de usuario.",
-   "Incompatibilidad con la norma de diseño gráfico."
-  ],
-  "correcta": 0,
-  "explicacion": "Sin plan de rollback ni backup previo al despliegue, un fallo en producción puede dejar fuera de línea al negocio durante horas o días."
- },
- {
-  "id": 39,
-  "unidad": 2,
-  "tipo": "analisis",
-  "pregunta": "En la fase de 'Mantenimiento', el equipo aplica parches de emergencia directamente en producción sin actualizar la documentación técnica ni los manuales. ¿Qué efecto negativo genera a mediano plazo?",
-  "opciones": [
-   "Mejora la velocidad de aprendizaje de nuevos programadores.",
-   "Desactualización documental, pérdida de trazabilidad y dificultad para futuras auditorías o mantenimientos (deuda técnica).",
-   "Aumenta automáticamente el nivel de madurez CMMI.",
-   "Elimina los riesgos de seguridad."
-  ],
-  "correcta": 1,
-  "explicacion": "Cambiar el sistema sin controlar ni documentar las modificaciones rompe la trazabilidad y encarece cualquier mantenimiento posterior."
- },
- {
   "id": 40,
   "unidad": 2,
   "tipo": "concepto",
@@ -744,146 +608,6 @@ const PREGUNTAS = [
   ],
   "correcta": 1,
   "explicacion": "Tras verificar la implementación de las acciones correctivas en la fase de seguimiento, se formaliza la conclusión mediante el acta de cierre."
- },
- {
-  "id": 51,
-  "unidad": 3,
-  "tipo": "analisis",
-  "pregunta": "Un atacante intercepta el tráfico HTTP sin cifrar de un sistema de ventas y lee las contraseñas y números de tarjeta de los clientes. ¿Qué pilar de la seguridad de la información se vio comprometido principalmente?",
-  "opciones": [
-   "Disponibilidad.",
-   "Confidencialidad.",
-   "Integridad.",
-   "Portabilidad."
-  ],
-  "correcta": 1,
-  "explicacion": "La confidencialidad garantiza que la información sensible solo sea accesible por personas o sistemas autorizados; exponerla en tránsito la viola directamente."
- },
- {
-  "id": 52,
-  "unidad": 3,
-  "tipo": "analisis",
-  "pregunta": "Durante una transferencia bancaria, un usuario malicioso altera el valor del monto en la petición de $10.00 a $1000.00 antes de que llegue al servidor. ¿Qué pilar de seguridad falló?",
-  "opciones": [
-   "Disponibilidad.",
-   "Confidencialidad.",
-   "Integridad.",
-   "Usabilidad."
-  ],
-  "correcta": 2,
-  "explicacion": "La integridad asegura que los datos no sean alterados, modificados o corrompidos de forma no autorizada."
- },
- {
-  "id": 53,
-  "unidad": 3,
-  "tipo": "analisis",
-  "pregunta": "Un ataque de denegación de servicio (DDoS) satura el servidor web de una universidad durante el periodo de matrículas, impidiendo que los estudiantes accedan durante 6 horas. ¿Qué pilar de seguridad fue afectado?",
-  "opciones": [
-   "Confidencialidad.",
-   "Integridad.",
-   "Disponibilidad.",
-   "Adecuación funcional."
-  ],
-  "correcta": 2,
-  "explicacion": "La disponibilidad garantiza que los sistemas y datos estén accesibles y operativos cuando los usuarios autorizados los necesiten."
- },
- {
-  "id": 54,
-  "unidad": 3,
-  "tipo": "analisis",
-  "pregunta": "En un formulario de inicio de sesión, un usuario ingresa `' OR '1'='1` en el campo de correo electrónico y logra entrar como administrador sin conocer la contraseña. Según OWASP Top 10, ¿qué vulnerabilidad existe?",
-  "opciones": [
-   "Cross-Site Scripting (XSS).",
-   "Inyección (SQL Injection).",
-   "Deserialización insegura.",
-   "Registro y monitoreo insuficientes."
-  ],
-  "correcta": 1,
-  "explicacion": "La inyección ocurre cuando datos no confiables se envían directamente a un intérprete (como SQL) sin validación ni consultas parametrizadas."
- },
- {
-  "id": 55,
-  "unidad": 3,
-  "tipo": "analisis",
-  "pregunta": "Un usuario normal cambia el parámetro de la URL de `/perfil?id=104` a `/perfil?id=105` y puede ver y editar los datos privados de otro cliente. Según OWASP Top 10, ¿qué vulnerabilidad se presenta?",
-  "opciones": [
-   "Pérdida de Control de Acceso (Broken Access Control).",
-   "Entidades Externas XML (XXE).",
-   "Uso de componentes con vulnerabilidades conocidas.",
-   "Inyección de código."
-  ],
-  "correcta": 0,
-  "explicacion": "La pérdida de control de acceso permite a un usuario actuar fuera de los permisos previstos y acceder a recursos o cuentas ajenas."
- },
- {
-  "id": 56,
-  "unidad": 3,
-  "tipo": "analisis",
-  "pregunta": "Un sitio web de comentarios permite que un atacante guarde una etiqueta `\u003cscript>alert('hack')\u003c/script>` en la base de datos, ejecutándose en el navegador de cada persona que visita la página. ¿Qué vulnerabilidad de OWASP es?",
-  "opciones": [
-   "SQL Injection.",
-   "Cross-Site Scripting (XSS).",
-   "Pérdida de autenticación.",
-   "Configuración de seguridad incorrecta."
-  ],
-  "correcta": 1,
-  "explicacion": "XSS ocurre cuando una aplicación incluye datos no confiables en una página web sin escaparlos o validarlos, permitiendo ejecutar scripts en el navegador de la víctima."
- },
- {
-  "id": 57,
-  "unidad": 3,
-  "tipo": "analisis",
-  "pregunta": "Un auditor descubre que una aplicación web utiliza una versión de una librería de terceros de hace 5 años que ya tiene múltiples CVEs críticos publicados y nunca fue actualizada. ¿Qué categoría de OWASP Top 10 aplica?",
-  "opciones": [
-   "Uso de componentes con vulnerabilidades conocidas.",
-   "Exposición de datos sensibles.",
-   "Entidades externas XML (XXE).",
-   "Pérdida de control de acceso."
-  ],
-  "correcta": 0,
-  "explicacion": "Mantener librerías, frameworks o dependencias desactualizadas con vulnerabilidades públicas expone el sistema a ataques ya documentados."
- },
- {
-  "id": 58,
-  "unidad": 3,
-  "tipo": "analisis",
-  "pregunta": "En una auditoría de seguridad, el servidor de producción tiene habilitada la cuenta `admin/admin`, muestra trazas de error detalladas (stack traces) al usuario final y mantiene puertos innecesarios abiertos. ¿Qué vulnerabilidad de OWASP es?",
-  "opciones": [
-   "Inyección.",
-   "Configuración de seguridad incorrecta.",
-   "Deserialización insegura.",
-   "XSS."
-  ],
-  "correcta": 1,
-  "explicacion": "Credenciales por defecto, mensajes de error verbosos y servicios innecesarios son ejemplos clásicos de mala configuración de seguridad."
- },
- {
-  "id": 59,
-  "unidad": 3,
-  "tipo": "analisis",
-  "pregunta": "Una tienda en línea almacena las contraseñas de sus clientes en texto plano dentro de la base de datos y no usa HTTPS en la pasarela de pago. ¿Qué riesgo de OWASP Top 10 es más evidente?",
-  "opciones": [
-   "Exposición de datos sensibles.",
-   "Entidades externas XML (XXE).",
-   "Deserialización insegura.",
-   "Registro y monitoreo insuficientes."
-  ],
-  "correcta": 0,
-  "explicacion": "No cifrar datos sensibles en reposo (como contraseñas con hash seguro) ni en tránsito (TLS/HTTPS) constituye exposición de datos sensibles."
- },
- {
-  "id": 60,
-  "unidad": 3,
-  "tipo": "analisis",
-  "pregunta": "Una empresa sufrió una intrusión en su sistema web hace tres meses, pero el equipo de TI no tiene forma de saber quién entró, qué archivos se descargaron ni a qué hora ocurrió. ¿Qué vulnerabilidad de OWASP está presente?",
-  "opciones": [
-   "Pérdida de autenticación.",
-   "Registro y monitoreo insuficientes.",
-   "Inyección SQL.",
-   "XXE."
-  ],
-  "correcta": 1,
-  "explicacion": "Sin logs adecuados ni monitoreo activo, las intrusiones no se detectan a tiempo y es imposible realizar un análisis forense."
  },
  {
   "id": 61,
@@ -1152,34 +876,6 @@ const PREGUNTAS = [
   "explicacion": "ISO 19011 es la guía internacional de referencia para gestionar programas de auditoría y evaluar la competencia de los auditores."
  },
  {
-  "id": 80,
-  "unidad": 4,
-  "tipo": "analisis",
-  "pregunta": "Al auditar el área de RR.HH. y TI de una empresa, el auditor descubre que 4 empleados despedidos hace 2 meses todavía tienen sus cuentas activas en el correo corporativo y en el sistema ERP. ¿Qué riesgo crítico implica?",
-  "opciones": [
-   "Lentitud en la red interna.",
-   "Acceso no autorizado, robo de información sensible, sabotaje o fraude por parte de ex-empleados.",
-   "Baja portabilidad del software.",
-   "Exceso de copias de seguridad."
-  ],
-  "correcta": 1,
-  "explicacion": "No revocar oportunamente los accesos de personal desvinculado es un hallazgo clásico de seguridad y cumplimiento (control de acceso)."
- },
- {
-  "id": 81,
-  "unidad": 4,
-  "tipo": "analisis",
-  "pregunta": "Una organización realiza copias de seguridad (backups) todos los días, pero guarda los discos externos en el mismo rack donde está el servidor principal y nunca ha probado restaurarlos. ¿Qué dos fallos graves reportaría el auditor?",
-  "opciones": [
-   "No hay fallos mientras el disco tenga espacio.",
-   "Falta de copia fuera del sitio (off-site) ante desastres físicos y falta de pruebas de restauración que confirmen la validez del backup.",
-   "El servidor debería ser de otro color.",
-   "El backup debería hacerse en papel."
-  ],
-  "correcta": 1,
-  "explicacion": "Un incendio o robo eliminaría tanto el servidor como el backup local; además, un backup no probado no garantiza recuperación real."
- },
- {
   "id": 82,
   "unidad": 4,
   "tipo": "concepto",
@@ -1444,11 +1140,320 @@ const PREGUNTAS = [
   ],
   "correcta": 1,
   "explicacion": "La auditoría no es una cacería de brujas ni garantiza riesgo cero; es una herramienta de mejora continua, gobernanza y reducción de riesgos."
+ },
+ {
+  "id": 101,
+  "unidad": 1,
+  "tipo": "concepto",
+  "pregunta": "¿Qué es la auditoría de software?",
+  "opciones": [
+   "Un proceso para programar nuevas funcionalidades en un sistema existente.",
+   "Un examen sistemático e independiente para emitir una opinión profesional sustentada en evidencia frente a criterios establecidos.",
+   "Una técnica de diseño gráfico para mejorar la interfaz de usuario.",
+   "Un proceso de soporte técnico para reparar computadoras."
+  ],
+  "correcta": 1,
+  "explicacion": "La auditoría evalúa de forma objetiva e independiente si procesos, productos o controles cumplen criterios y normas respaldados por evidencia."
+ },
+ {
+  "id": 102,
+  "unidad": 1,
+  "tipo": "concepto",
+  "pregunta": "¿Cuál es la clasificación correcta de los controles internos según el momento en que actúan?",
+  "opciones": [
+   "Preventivos, detectivos y correctivos.",
+   "Internos, externos y mixtos.",
+   "Técnicos, financieros y legales.",
+   "Principales, de soporte y organizacionales."
+  ],
+  "correcta": 0,
+  "explicacion": "Los controles preventivos evitan el error, los detectivos lo identifican cuando ocurre y los correctivos remedian el incidente ya materializado."
+ },
+ {
+  "id": 103,
+  "unidad": 1,
+  "tipo": "concepto",
+  "pregunta": "¿Cuáles son las 8 características de calidad del producto definidas en la norma ISO/IEC 25010?",
+  "opciones": [
+   "Adecuación funcional, eficiencia del desempeño, compatibilidad, usabilidad, fiabilidad, seguridad, mantenibilidad y portabilidad.",
+   "Planificación, análisis, diseño, codificación, pruebas, despliegue, mantenimiento y cierre.",
+   "Confidencialidad, integridad, disponibilidad, autenticación, no repudio, trazabilidad, auditoría y control.",
+   "Estrategia, diseño, transición, operación, mejora continua, adquisición, suministro y soporte."
+  ],
+  "correcta": 0,
+  "explicacion": "Esas son las 8 características principales del modelo de calidad del producto de ISO/IEC 25010."
+ },
+ {
+  "id": 104,
+  "unidad": 1,
+  "tipo": "concepto",
+  "pregunta": "¿Qué principio ético exige que el auditor actúe con honestidad, diligencia y responsabilidad sin dejarse influir por presiones externas?",
+  "opciones": [
+   "Portabilidad.",
+   "Integridad.",
+   "Usabilidad.",
+   "Fiabilidad."
+  ],
+  "correcta": 1,
+  "explicacion": "La integridad es la base de la confianza en la auditoría y obliga a actuar de manera honesta y responsable."
+ },
+ {
+  "id": 105,
+  "unidad": 2,
+  "tipo": "concepto",
+  "pregunta": "¿Cuáles son los 5 niveles de madurez en orden ascendente en modelos como CMMI?",
+  "opciones": [
+   "Inicial, Gestionado, Definido, Medido (cuantitativamente) y Optimizado.",
+   "Básico, Intermedio, Avanzado, Experto y Certificado.",
+   "Planificado, Ejecutado, Probado, Desplegado y Cerrado.",
+   "Preventivo, Detectivo, Correctivo, Adaptativo y Perfectivo."
+  ],
+  "correcta": 0,
+  "explicacion": "Los niveles van del Nivel 1 (Inicial/caótico) hasta el Nivel 5 (Optimizado/mejora continua)."
+ },
+ {
+  "id": 106,
+  "unidad": 2,
+  "tipo": "concepto",
+  "pregunta": "¿Qué es el 'Criterio' dentro de la estructura de un hallazgo de auditoría?",
+  "opciones": [
+   "La situación real o deficiencia encontrada por el auditor.",
+   "La norma, política, estándar o requisito esperado con el cual se compara la realidad.",
+   "El impacto económico o legal que sufre la empresa.",
+   "La sugerencia concreta para corregir el problema."
+  ],
+  "correcta": 1,
+  "explicacion": "El criterio representa el 'deber ser': la referencia normativa o interna contra la que se evalúa la evidencia."
+ },
+ {
+  "id": 107,
+  "unidad": 2,
+  "tipo": "concepto",
+  "pregunta": "¿Qué es la 'Condición' dentro de la estructura de un hallazgo de auditoría?",
+  "opciones": [
+   "La situación real encontrada durante la auditoría ('lo que es').",
+   "La política interna de la organización.",
+   "La razón de fondo por la cual ocurrió el error.",
+   "La recomendación final del informe."
+  ],
+  "correcta": 0,
+  "explicacion": "La condición describe el hecho o desviación real detectada frente al criterio."
+ },
+ {
+  "id": 108,
+  "unidad": 2,
+  "tipo": "concepto",
+  "pregunta": "¿Qué es la 'Causa' dentro de la estructura de un hallazgo de auditoría?",
+  "opciones": [
+   "El nombre del auditor líder.",
+   "La razón o factor de fondo que originó la brecha entre el criterio y la condición.",
+   "La captura de pantalla del error.",
+   "La lista de asistentes a la reunión."
+  ],
+  "correcta": 1,
+  "explicacion": "Identificar la causa raíz permite emitir recomendaciones que resuelvan el problema de forma permanente."
+ },
+ {
+  "id": 109,
+  "unidad": 2,
+  "tipo": "concepto",
+  "pregunta": "¿Qué caracteriza al método de 'Revisión documental' en una auditoría de software?",
+  "opciones": [
+   "Observar en silencio cómo trabaja un empleado en su computadora.",
+   "Analizar artefactos formales como actas, requisitos, diagramas, manuales, políticas y logs.",
+   "Ejecutar pruebas de penetración en el servidor.",
+   "Seleccionar un subconjunto aleatorio de datos."
+  ],
+  "correcta": 1,
+  "explicacion": "La revisión documental evalúa la existencia, actualidad y coherencia de los documentos y registros del proyecto."
+ },
+ {
+  "id": 110,
+  "unidad": 2,
+  "tipo": "concepto",
+  "pregunta": "¿Cuál es la finalidad de una 'Matriz de riesgos' generada durante la auditoría?",
+  "opciones": [
+   "Listar únicamente los nombres de los programadores.",
+   "Identificar, valorar (probabilidad e impacto) y priorizar los riesgos detectados para enfocar la auditoría y los planes de acción.",
+   "Guardar el código fuente respaldado.",
+   "Reemplazar el informe final de auditoría."
+  ],
+  "correcta": 1,
+  "explicacion": "La matriz de riesgos permite priorizar los hallazgos y controles más críticos según su severidad."
+ },
+ {
+  "id": 111,
+  "unidad": 3,
+  "tipo": "concepto",
+  "pregunta": "¿Cuáles son los tres pilares fundamentales de la seguridad de la información (tríada CIA)?",
+  "opciones": [
+   "Confidencialidad, Integridad y Disponibilidad.",
+   "Calidad, Innovación y Automatización.",
+   "Control, Inspección y Auditoría.",
+   "Prevención, Detección y Corrección."
+  ],
+  "correcta": 0,
+  "explicacion": "La tríada CIA (Confidencialidad, Integridad y Disponibilidad) es la base de toda política y control de seguridad."
+ },
+ {
+  "id": 112,
+  "unidad": 3,
+  "tipo": "concepto",
+  "pregunta": "¿Qué es OWASP Top 10?",
+  "opciones": [
+   "Una norma certificable de hardware para servidores.",
+   "Un documento de concienciación estándar que enumera los 10 riesgos de seguridad más críticos en aplicaciones web.",
+   "Un lenguaje de programación orientado a objetos.",
+   "Un modelo de madurez exclusivo para bases de datos."
+  ],
+  "correcta": 1,
+  "explicacion": "OWASP Top 10 resume las vulnerabilidades web más comunes y críticas para guiar el desarrollo seguro y las auditorías."
+ },
+ {
+  "id": 113,
+  "unidad": 3,
+  "tipo": "concepto",
+  "pregunta": "¿En qué consiste la vulnerabilidad de Inyección SQL (SQLi)?",
+  "opciones": [
+   "En insertar datos maliciosos no validados dentro de consultas SQL para manipular la base de datos.",
+   "En sobrecargar el servidor con tráfico masivo hasta tumbarlo.",
+   "En usar contraseñas cortas en el correo electrónico.",
+   "En no realizar copias de seguridad diarias."
+  ],
+  "correcta": 0,
+  "explicacion": "La inyección SQL ocurre cuando la entrada del usuario se concatena sin sanitizar ni parametrizar en una sentencia SQL."
+ },
+ {
+  "id": 114,
+  "unidad": 3,
+  "tipo": "concepto",
+  "pregunta": "¿Qué es Cross-Site Scripting (XSS) según OWASP?",
+  "opciones": [
+   "Una falla que permite inyectar y ejecutar scripts maliciosos en el navegador de otros usuarios a través de una aplicación web.",
+   "Un fallo físico en el disco duro del servidor.",
+   "Una técnica de cifrado asimétrico.",
+   "Un método de respaldo de bases de datos."
+  ],
+  "correcta": 0,
+  "explicacion": "XSS se produce cuando la aplicación no valida ni escapa correctamente datos que luego se renderizan en el navegador."
+ },
+ {
+  "id": 115,
+  "unidad": 3,
+  "tipo": "concepto",
+  "pregunta": "¿Qué busca prevenir el control de 'Pérdida de Control de Acceso' en una aplicación?",
+  "opciones": [
+   "Que los usuarios realicen acciones o accedan a datos fuera de los permisos que tienen asignados.",
+   "Que el navegador tarde mucho en cargar imágenes.",
+   "Que el servidor se quede sin memoria RAM.",
+   "Que el código no tenga comentarios."
+  ],
+  "correcta": 0,
+  "explicacion": "Un buen control de acceso verifica en el servidor que cada usuario solo acceda a los recursos y funciones autorizados para su rol."
+ },
+ {
+  "id": 116,
+  "unidad": 3,
+  "tipo": "concepto",
+  "pregunta": "¿Qué es el mantenimiento CORRECTIVO de software?",
+  "opciones": [
+   "El que se realiza para corregir defectos o fallos detectados cuando el sistema ya está en operación.",
+   "El que agrega nuevas funcionalidades pedidas por los clientes.",
+   "El que adapta el software a un nuevo sistema operativo.",
+   "El que refactoriza el código para evitar fallos futuros."
+  ],
+  "correcta": 0,
+  "explicacion": "El mantenimiento correctivo es reactivo y tiene como objetivo reparar errores en producción."
+ },
+ {
+  "id": 117,
+  "unidad": 3,
+  "tipo": "concepto",
+  "pregunta": "¿Qué es el mantenimiento ADAPTATIVO de software?",
+  "opciones": [
+   "Modificar el software para que siga funcionando ante cambios en su entorno técnico o legal (SO, BD, hardware, normas).",
+   "Corregir un error crítico que bloquea el sistema.",
+   "Mejorar el diseño visual de los botones.",
+   "Eliminar código duplicado sin que haya cambios externos."
+  ],
+  "correcta": 0,
+  "explicacion": "El mantenimiento adaptativo mantiene el software operativo frente a cambios externos de plataforma o regulación."
+ },
+ {
+  "id": 118,
+  "unidad": 3,
+  "tipo": "concepto",
+  "pregunta": "¿Qué es el mantenimiento PERFECTIVO de software?",
+  "opciones": [
+   "Añadir nuevas funcionalidades o mejorar el rendimiento y usabilidad según las necesidades cambiantes del usuario.",
+   "Reparar errores de sintaxis.",
+   "Migrar el servidor a otra nube.",
+   "Restaurar un backup tras un fallo."
+  ],
+  "correcta": 0,
+  "explicacion": "El mantenimiento perfectivo evoluciona el producto para ofrecer más valor y mejores capacidades."
+ },
+ {
+  "id": 119,
+  "unidad": 3,
+  "tipo": "concepto",
+  "pregunta": "¿Qué es el mantenimiento PREVENTIVO de software?",
+  "opciones": [
+   "Realizar mejoras internas (refactorización, documentación, limpieza) para facilitar el mantenimiento futuro y reducir fallos.",
+   "Atender caídas urgentes en producción.",
+   "Cambiar el sistema operativo del servidor.",
+   "Capacitar al usuario final."
+  ],
+  "correcta": 0,
+  "explicacion": "El mantenimiento preventivo reduce la deuda técnica y prolonga la vida útil del software."
+ },
+ {
+  "id": 120,
+  "unidad": 3,
+  "tipo": "concepto",
+  "pregunta": "¿Qué caracteriza a la 'Deuda Técnica' en un proyecto de software?",
+  "opciones": [
+   "El costo futuro de retrabajo y mantenimiento que se acumula por tomar atajos rápidos o malas prácticas de desarrollo en el presente.",
+   "El dinero que se debe al proveedor de internet.",
+   "El pago de licencias de software libre.",
+   "El presupuesto destinado a hardware nuevo."
+  ],
+  "correcta": 0,
+  "explicacion": "La deuda técnica encarece y ralentiza cualquier cambio posterior si no se gestiona con refactorización y pruebas."
+ },
+ {
+  "id": 121,
+  "unidad": 4,
+  "tipo": "concepto",
+  "pregunta": "¿Qué es la 'Declaración de Aplicabilidad' (SoA) en ISO/IEC 27001?",
+  "opciones": [
+   "El documento que lista los controles del Anexo A, indicando cuáles se aplican, por qué se incluyen o excluyen y su estado de implementación.",
+   "El manual de instalación del antivirus.",
+   "La factura de la auditoría externa.",
+   "El cronograma de sprints de Scrum."
+  ],
+  "correcta": 0,
+  "explicacion": "La SoA conecta el análisis de riesgos de la organización con los controles seleccionados de ISO 27001."
+ },
+ {
+  "id": 122,
+  "unidad": 4,
+  "tipo": "concepto",
+  "pregunta": "¿Qué significa el término 'No Conformidad Menor' en una auditoría de cumplimiento?",
+  "opciones": [
+   "Un incumplimiento aislado o puntual que no compromete de forma grave la eficacia general del sistema de gestión ni la seguridad.",
+   "La ausencia total del sistema de gestión de seguridad.",
+   "Una felicitación formal por cumplir la norma.",
+   "Un delito penal comprobado."
+  ],
+  "correcta": 0,
+  "explicacion": "Una no conformidad menor debe corregirse en el plan de acción, pero no invalida el sistema completo como sí lo hace una mayor."
  }
 ];
 
 const app = document.getElementById('app');
 let s = null;
+let filtroTipo = 'todos'; // 'todos' | 'concepto' | 'analisis'
 
 // Crea elementos con textContent (así el <script> de la pregunta 56 se muestra como texto)
 function el(tag, attrs = {}, ...hijos) {
@@ -1473,26 +1478,55 @@ const mejor = k => leer(k) === null ? 'Sin intentos' : 'Mejor: ' + leer(k) + '%'
 
 function inicio() {
   s = null;
+  const filtrar = arr => filtroTipo === 'todos' ? arr : arr.filter(p => p.tipo === filtroTipo);
+  const sufijo = filtroTipo === 'todos' ? '' : '-' + filtroTipo;
+
+  const botonesFiltro = [
+    ['todos', 'Todas'],
+    ['concepto', 'Solo Concepto'],
+    ['analisis', 'Solo Análisis']
+  ].map(([val, txt]) =>
+    el('button', {
+      className: filtroTipo === val ? 'activo' : '',
+      textContent: txt,
+      onclick: () => { filtroTipo = val; inicio(); }
+    })
+  );
+
   const modo = (titulo, detalle, clave, lista) =>
-    el('button', {className: 'mode', onclick: () => empezar(titulo, clave, lista())},
+    el('button', {className: 'mode', onclick: () => {
+      const q = lista();
+      if (q.length) empezar(titulo, clave + sufijo, q);
+    }},
       el('b', {textContent: titulo}),
-      el('span', {className: 'mut', textContent: detalle + ' · ' + mejor(clave)}));
+      el('span', {className: 'mut', textContent: detalle + ' · ' + mejor(clave + sufijo)}));
 
   const unidades = [1, 2, 3, 4].map(u => {
-    const q = PREGUNTAS.filter(p => p.unidad === u);
+    const q = filtrar(PREGUNTAS.filter(p => p.unidad === u));
     return modo('Unidad ' + u, q.length + ' preguntas', 'u' + u, () => mezclar(q));
   });
-  // Mixto: misma cantidad de cada unidad
-  const mixtos = [20, 40, 100].map(n =>
-    modo(n + ' preguntas', n / 4 + ' por unidad', 'm' + n, () =>
-      mezclar([1, 2, 3, 4].flatMap(u => mezclar(PREGUNTAS.filter(p => p.unidad === u)).slice(0, n / 4)))));
+
+  const baseMixta = filtrar(PREGUNTAS);
+  const mixtos = [20, 40, 100].map(n => {
+    const cant = Math.min(n, baseMixta.length);
+    return modo(
+      cant + ' preguntas',
+      filtroTipo === 'todos' ? (n / 4 + ' por unidad') : ('Modo ' + filtroTipo),
+      'm' + n,
+      () => filtroTipo === 'todos'
+        ? mezclar([1, 2, 3, 4].flatMap(u => mezclar(PREGUNTAS.filter(p => p.unidad === u)).slice(0, n / 4)))
+        : mezclar(baseMixta).slice(0, cant)
+    );
+  }).filter((btn, i, arr) => i === 0 || baseMixta.length >= [20, 40, 100][i - 1]);
 
   app.replaceChildren(
     el('h1', {textContent: 'Quiz de Auditoría de Software'}),
-    el('p', {className: 'mut', textContent: PREGUNTAS.length + ' preguntas · Elige un modo'}),
+    el('p', {className: 'mut', textContent: baseMixta.length + ' preguntas disponibles · Elige un modo'}),
+    el('div', {className: 'filtros'}, ...botonesFiltro),
     el('div', {className: 'grid'}, ...unidades),
     el('h2', {textContent: 'Examen Mixto'}),
-    el('div', {className: 'grid'}, ...mixtos));
+    el('div', {className: 'grid'}, ...mixtos)
+  );
   scrollTo(0, 0);
 }
 
